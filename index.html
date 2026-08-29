@@ -6,6 +6,22 @@
 <title>Leqixn Studios</title>
 <link rel="icon" type="image/png" href="leqixn.png">
 
+<meta name="description" content="Leqixn Studios creates high-quality Minecraft plugins designed to bring new features and unique experiences to your server.">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://studio.leqixn.fun">
+<meta property="og:title" content="Leqixn Studios">
+<meta property="og:description" content="Leqixn Studios creates high-quality Minecraft plugins designed to bring new features and unique experiences to your server.">
+<meta property="og:image" content="https://studio.leqixn.fun/leqixn.png">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://studio.leqixn.fun">
+<meta name="twitter:title" content="Leqixn Studios">
+<meta name="twitter:description" content="Leqixn Studios creates high-quality Minecraft plugins designed to bring new features and unique experiences to your server.">
+<meta name="twitter:image" content="https://studio.leqixn.fun/leqixn.png">
+
+<meta name="theme-color" content="#9b4dff">
+
 <style>
 @font-face {
     font-family: Minecraft;
@@ -697,7 +713,7 @@ section {
 }
 
 .plugin-version {
-    color: var(--purple-light);
+    color: var(--purple3);
     font-family: Arial,sans-serif;
     font-size: 10px;
     margin-bottom: 15px;
@@ -1494,27 +1510,18 @@ function loadingStep() {
     } else if (progress < 70) {
         delay = 80 + Math.random() * 300;
     } else {
-        delay = 120 + Math.random() * 420;
-    }
-
-    if (Math.random() < .13) {
-        delay += 500 + Math.random() * 900;
+        delay = 120 + Math.random() * 350;
     }
 
     setTimeout(loadingStep, delay);
 }
 
-setTimeout(loadingStep, 500);
+setTimeout(loadingStep, 300);
 
 enterButton.addEventListener("click", () => {
-    document.body.classList.remove("intro-active");
     intro.classList.add("hidden");
-
-    setTimeout(() => {
-        intro.style.display = "none";
-    }, 1000);
+    document.body.classList.remove("intro-active");
 });
 </script>
-
 </body>
 </html>
