@@ -1,0 +1,1481 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leqixn Studios</title>
+<link rel="icon" type="image/png" href="leqixn.png">
+
+<style>
+@font-face {
+    font-family: Minecraft;
+    src: url("minecraft.ttf") format("truetype");
+    font-display: swap;
+}
+
+:root {
+    --black: #030205;
+    --black2: #08060c;
+    --purple: #9b4dff;
+    --purple2: #7024c9;
+    --purple3: #c28aff;
+    --white: #ffffff;
+    --gray: #97919f;
+    --line: rgba(255,255,255,.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: #030205;
+    color: white;
+    font-family: Minecraft, Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+body.intro-active {
+    overflow: hidden;
+}
+
+a {
+    color: inherit;
+}
+
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background:
+        linear-gradient(rgba(2,1,4,.78),rgba(2,1,4,.94)),
+        url("leqixn.png") center/cover no-repeat;
+    transition:
+        opacity .9s ease,
+        transform 1s cubic-bezier(.77,0,.18,1),
+        visibility .9s;
+}
+
+.intro.hidden {
+    opacity: 0;
+    transform: scale(1.06);
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.intro-bg {
+    position: absolute;
+    inset: -10%;
+    background:
+        radial-gradient(circle at 50% 50%,rgba(155,77,255,.17),transparent 28%),
+        radial-gradient(circle at 20% 30%,rgba(105,25,190,.1),transparent 25%),
+        radial-gradient(circle at 80% 70%,rgba(155,77,255,.09),transparent 28%);
+    transition: transform .2s ease-out;
+}
+
+.grid {
+    position: absolute;
+    inset: -100%;
+    opacity: .12;
+    background-image:
+        linear-gradient(rgba(155,77,255,.18) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(155,77,255,.18) 1px,transparent 1px);
+    background-size: 55px 55px;
+    transform: perspective(500px) rotateX(65deg) translateY(15%);
+    animation: gridMove 15s linear infinite;
+}
+
+@keyframes gridMove {
+    from {
+        transform: perspective(500px) rotateX(65deg) translateY(15%);
+    }
+    to {
+        transform: perspective(500px) rotateX(65deg) translateY(5%);
+    }
+}
+
+.particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: #c18aff;
+    box-shadow: 0 0 10px #9b4dff;
+    opacity: .5;
+    animation: floatParticle linear infinite;
+}
+
+@keyframes floatParticle {
+    from {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+    15% {
+        opacity: .6;
+    }
+    85% {
+        opacity: .5;
+    }
+    to {
+        transform: translateY(-20vh);
+        opacity: 0;
+    }
+}
+
+.intro-content {
+    position: relative;
+    width: min(700px,90%);
+    text-align: center;
+    z-index: 2;
+}
+
+.intro-logo-wrap {
+    position: relative;
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 27px;
+}
+
+.intro-logo-glow {
+    position: absolute;
+    inset: -25px;
+    border-radius: 50%;
+    background: rgba(155,77,255,.25);
+    filter: blur(35px);
+    animation: logoGlow 2.5s ease-in-out infinite;
+}
+
+@keyframes logoGlow {
+    0%,100% {
+        opacity: .45;
+        transform: scale(.9);
+    }
+    50% {
+        opacity: .9;
+        transform: scale(1.1);
+    }
+}
+
+.intro-logo {
+    position: relative;
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    border: 1px solid rgba(194,138,255,.45);
+    box-shadow:
+        0 0 40px rgba(155,77,255,.3),
+        inset 0 0 30px rgba(155,77,255,.15);
+}
+
+.intro-name {
+    font-size: clamp(34px,7vw,65px);
+    letter-spacing: 4px;
+    line-height: 1;
+    margin-bottom: 12px;
+    background: linear-gradient(90deg,#fff,#d7b4ff,#9344ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.intro-subtitle {
+    color: #898391;
+    font-family: Arial,sans-serif;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 50px;
+}
+
+.loader-window {
+    width: min(580px,100%);
+    margin: auto;
+    text-align: left;
+    background: rgba(5,3,9,.78);
+    border: 1px solid rgba(155,77,255,.2);
+    box-shadow:
+        0 25px 80px rgba(0,0,0,.5),
+        0 0 50px rgba(155,77,255,.06);
+    backdrop-filter: blur(18px);
+}
+
+.window-top {
+    height: 35px;
+    display: flex;
+    align-items: center;
+    padding: 0 13px;
+    gap: 6px;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+}
+
+.window-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #6d6772;
+}
+
+.window-title {
+    margin-left: 8px;
+    color: #66616c;
+    font-family: Arial,sans-serif;
+    font-size: 9px;
+}
+
+.terminal {
+    height: 105px;
+    padding: 17px;
+    overflow: hidden;
+    font-family: Consolas,monospace;
+    font-size: 10px;
+    line-height: 1.8;
+    color: #77717f;
+}
+
+.terminal-line {
+    white-space: nowrap;
+}
+
+.terminal-line.active {
+    color: #b990e0;
+}
+
+.terminal-line .symbol {
+    color: var(--purple);
+}
+
+.loader-bottom {
+    padding: 0 17px 17px;
+}
+
+.loader-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-family: Consolas,monospace;
+    font-size: 10px;
+}
+
+.loader-status {
+    color: #9d95a6;
+}
+
+.loader-percent {
+    color: var(--purple3);
+}
+
+.progress {
+    width: 100%;
+    height: 5px;
+    background: rgba(255,255,255,.06);
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg,#6720ae,#9b4dff,#d09bff);
+    box-shadow: 0 0 18px rgba(155,77,255,.75);
+    transition: width .15s ease-out;
+}
+
+.loading-details {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    color: #55505a;
+    font-family: Consolas,monospace;
+    font-size: 8px;
+}
+
+.enter-wrap {
+    margin-top: 35px;
+    opacity: 0;
+    transform: translateY(15px);
+    pointer-events: none;
+    transition: .7s ease;
+}
+
+.enter-wrap.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.enter-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-width: 210px;
+    padding: 16px 25px;
+    color: white;
+    background: linear-gradient(135deg,#a653ff,#7021c7);
+    border: 1px solid rgba(255,255,255,.15);
+    box-shadow:
+        0 12px 35px rgba(112,33,199,.3),
+        0 0 35px rgba(155,77,255,.1);
+    font-family: Minecraft,Arial,sans-serif;
+    font-size: 10px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.enter-button::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border: 1px solid rgba(194,138,255,.3);
+    opacity: 0;
+    transition: .25s;
+}
+
+.enter-button:hover {
+    transform: translateY(-4px);
+    box-shadow:
+        0 18px 45px rgba(112,33,199,.45),
+        0 0 50px rgba(155,77,255,.2);
+}
+
+.enter-button:hover::before {
+    inset: -6px;
+    opacity: 1;
+}
+
+.enter-arrow {
+    transition: .25s;
+}
+
+.enter-button:hover .enter-arrow {
+    transform: translateX(5px);
+}
+
+.intro-corner {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    opacity: .35;
+}
+
+.corner-tl {
+    top: 30px;
+    left: 30px;
+    border-top: 1px solid var(--purple);
+    border-left: 1px solid var(--purple);
+}
+
+.corner-tr {
+    top: 30px;
+    right: 30px;
+    border-top: 1px solid var(--purple);
+    border-right: 1px solid var(--purple);
+}
+
+.corner-bl {
+    bottom: 30px;
+    left: 30px;
+    border-bottom: 1px solid var(--purple);
+    border-left: 1px solid var(--purple);
+}
+
+.corner-br {
+    bottom: 30px;
+    right: 30px;
+    border-bottom: 1px solid var(--purple);
+    border-right: 1px solid var(--purple);
+}
+
+.site {
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(3,2,5,.72),rgba(3,2,5,.95)),
+        url("leqixn.png") center/cover fixed no-repeat;
+}
+
+.site::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 50% 0%,rgba(155,77,255,.2),transparent 32%),
+        radial-gradient(circle at 10% 60%,rgba(100,20,190,.1),transparent 30%),
+        radial-gradient(circle at 90% 70%,rgba(155,77,255,.08),transparent 30%);
+    z-index: 0;
+}
+
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 74px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6%;
+    background: rgba(5,4,7,.64);
+    backdrop-filter: blur(22px);
+    border-bottom: 1px solid var(--line);
+    z-index: 100;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+.logo-mark {
+    width: 38px;
+    height: 38px;
+    object-fit: cover;
+    border: 1px solid rgba(255,255,255,.15);
+    box-shadow: 0 0 25px rgba(155,77,255,.3);
+}
+
+.nav-center {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.nav-center a {
+    color: #aaa4b0;
+    text-decoration: none;
+    font-size: 10px;
+    transition: .2s;
+}
+
+.nav-center a:hover {
+    color: white;
+}
+
+.nav-discord {
+    color: white;
+    text-decoration: none;
+    font-size: 9px;
+    padding: 10px 16px;
+    background: rgba(155,77,255,.13);
+    border: 1px solid rgba(155,77,255,.32);
+    transition: .2s;
+}
+
+.nav-discord:hover {
+    background: var(--purple);
+    box-shadow: 0 0 25px rgba(155,77,255,.35);
+}
+
+.hero {
+    position: relative;
+    min-height: 850px;
+    padding: 150px 20px 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 1;
+}
+
+.hero-inner {
+    max-width: 950px;
+}
+
+.announcement {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 13px;
+    margin-bottom: 30px;
+    color: #c9a5ec;
+    background: rgba(155,77,255,.07);
+    border: 1px solid rgba(155,77,255,.22);
+    font-size: 9px;
+}
+
+.dot {
+    width: 6px;
+    height: 6px;
+    background: #a66cff;
+    box-shadow: 0 0 12px #a66cff;
+}
+
+.hero h1 {
+    font-size: clamp(45px,8vw,94px);
+    line-height: 1;
+    letter-spacing: 2px;
+    margin-bottom: 28px;
+    text-shadow: 0 8px 35px rgba(0,0,0,.5);
+}
+
+.hero h1 span {
+    display: block;
+    background: linear-gradient(90deg,#fff,#d5b0ff,#9546ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero-text {
+    max-width: 680px;
+    margin: auto;
+    color: #9c96a5;
+    font-family: Arial,sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 36px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    min-width: 175px;
+    padding: 15px 22px;
+    color: white;
+    text-decoration: none;
+    font-size: 10px;
+    transition: .25s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg,#a653ff,#7021c7);
+    box-shadow: 0 12px 35px rgba(125,38,210,.3);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 15px 45px rgba(155,77,255,.5);
+}
+
+.btn-secondary {
+    background: rgba(255,255,255,.035);
+    border: 1px solid rgba(255,255,255,.11);
+}
+
+.btn-secondary:hover {
+    background: rgba(255,255,255,.07);
+}
+
+.hero-line {
+    width: 100%;
+    height: 1px;
+    margin-top: 90px;
+    background: linear-gradient(90deg,transparent,rgba(155,77,255,.4),transparent);
+}
+
+section {
+    position: relative;
+    width: min(1120px,90%);
+    margin: auto;
+    padding: 100px 0;
+    z-index: 1;
+}
+
+.section-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.eyebrow {
+    color: var(--purple);
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.section-title {
+    font-size: 31px;
+}
+
+.section-text {
+    color: #85808c;
+    font-family: Arial,sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 10px;
+}
+
+.search {
+    width: 260px;
+    padding: 13px 15px;
+    outline: none;
+    color: white;
+    background: rgba(8,6,11,.8);
+    border: 1px solid rgba(255,255,255,.1);
+    font-family: Arial,sans-serif;
+    font-size: 12px;
+    transition: .2s;
+}
+
+.search:focus {
+    border-color: rgba(155,77,255,.6);
+    box-shadow: 0 0 25px rgba(155,77,255,.1);
+}
+
+.plugin-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+}
+
+.plugin {
+    position: relative;
+    padding: 25px;
+    background: linear-gradient(145deg,rgba(20,15,27,.9),rgba(7,6,10,.94));
+    border: 1px solid rgba(155,77,255,.18);
+    overflow: hidden;
+    transition: .3s;
+}
+
+.plugin::before {
+    content: "";
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    top: -120px;
+    right: -90px;
+    background: var(--purple);
+    filter: blur(75px);
+    opacity: .08;
+    transition: .3s;
+}
+
+.plugin:hover {
+    transform: translateY(-6px);
+    border-color: rgba(155,77,255,.5);
+    box-shadow: 0 25px 60px rgba(0,0,0,.35),0 0 35px rgba(155,77,255,.08);
+}
+
+.plugin:hover::before {
+    opacity: .2;
+}
+
+.plugin-icon {
+    width: 58px;
+    height: 58px;
+    object-fit: cover;
+    border: 1px solid rgba(155,77,255,.3);
+    box-shadow: 0 0 25px rgba(155,77,255,.1);
+    margin-bottom: 20px;
+}
+
+.plugin h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.plugin-version {
+    color: var(--purple-light);
+    font-family: Arial,sans-serif;
+    font-size: 10px;
+    margin-bottom: 15px;
+}
+
+.plugin-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #a59eab;
+    font-family: Arial,sans-serif;
+    font-size: 9px;
+    margin-bottom: 18px;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    background: #78e08f;
+    box-shadow: 0 0 10px rgba(120,224,143,.5);
+}
+
+.plugin-description {
+    min-height: 65px;
+    color: #85808d;
+    font-family: Arial,sans-serif;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 19px;
+}
+
+.tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.tag {
+    padding: 5px 8px;
+    color: #ad91c8;
+    background: rgba(155,77,255,.07);
+    border: 1px solid rgba(155,77,255,.15);
+    font-family: Arial,sans-serif;
+    font-size: 8px;
+}
+
+.download {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 12px;
+    color: white;
+    text-decoration: none;
+    background: rgba(155,77,255,.1);
+    border: 1px solid rgba(155,77,255,.27);
+    font-size: 9px;
+    transition: .25s;
+}
+
+.download:hover {
+    background: var(--purple);
+    border-color: var(--purple);
+    box-shadow: 0 0 25px rgba(155,77,255,.3);
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.feature {
+    padding: 35px 30px;
+    border-right: 1px solid var(--line);
+}
+
+.feature:last-child {
+    border-right: none;
+}
+
+.feature-number {
+    color: var(--purple);
+    font-size: 10px;
+    margin-bottom: 20px;
+}
+
+.feature h3 {
+    font-size: 16px;
+    margin-bottom: 11px;
+}
+
+.feature p {
+    color: #85808d;
+    font-family: Arial,sans-serif;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.about-box {
+    position: relative;
+    padding: 80px 30px;
+    text-align: center;
+    background: radial-gradient(circle at 50% 100%,rgba(155,77,255,.18),transparent 50%),rgba(11,8,15,.82);
+    border: 1px solid rgba(155,77,255,.22);
+    overflow: hidden;
+}
+
+.about-logo {
+    width: 75px;
+    height: 75px;
+    object-fit: cover;
+    margin-bottom: 25px;
+    border: 1px solid rgba(155,77,255,.35);
+    box-shadow: 0 0 35px rgba(155,77,255,.2);
+}
+
+.about-box h2 {
+    font-size: 35px;
+    margin-bottom: 13px;
+}
+
+.about-box p {
+    max-width: 600px;
+    margin: 0 auto 28px;
+    color: #8d8795;
+    font-family: Arial,sans-serif;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+footer {
+    position: relative;
+    width: min(1120px,90%);
+    margin: auto;
+    padding: 35px 0 45px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    color: #625d68;
+    font-family: Arial,sans-serif;
+    font-size: 10px;
+    z-index: 1;
+}
+
+footer span {
+    color: #827a8b;
+}
+
+@media(max-width:900px) {
+    .plugin-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:750px) {
+    nav {
+        padding: 0 5%;
+    }
+
+    .nav-center {
+        display: none;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .feature {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .feature:last-child {
+        border-bottom: none;
+    }
+
+    .section-top {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search {
+        width: 100%;
+    }
+
+    .intro-corner {
+        width: 45px;
+        height: 45px;
+    }
+
+    .corner-tl,
+    .corner-tr {
+        top: 15px;
+    }
+
+    .corner-bl,
+    .corner-br {
+        bottom: 15px;
+    }
+
+    .corner-tl,
+    .corner-bl {
+        left: 15px;
+    }
+
+    .corner-tr,
+    .corner-br {
+        right: 15px;
+    }
+}
+
+@media(max-width:560px) {
+    .hero {
+        min-height: 720px;
+        padding-top: 125px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .hero-text {
+        font-size: 13px;
+    }
+
+    .plugin-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 70px 0;
+    }
+
+    .about-box {
+        padding: 55px 20px;
+    }
+
+    .about-box h2 {
+        font-size: 27px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .intro-name {
+        font-size: 39px;
+    }
+
+    .intro-subtitle {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .loader-window {
+        width: 100%;
+    }
+
+    .terminal {
+        height: 95px;
+        font-size: 8px;
+    }
+}
+</style>
+</head>
+
+<body class="intro-active">
+
+<div class="intro" id="intro">
+
+    <div class="intro-bg" id="introBg"></div>
+    <div class="grid"></div>
+    <div class="particles" id="particles"></div>
+
+    <div class="intro-corner corner-tl"></div>
+    <div class="intro-corner corner-tr"></div>
+    <div class="intro-corner corner-bl"></div>
+    <div class="intro-corner corner-br"></div>
+
+    <div class="intro-content">
+
+        <div class="intro-logo-wrap">
+            <div class="intro-logo-glow"></div>
+            <img src="leqixn.png" class="intro-logo" alt="Leqixn Studios">
+        </div>
+
+        <h1 class="intro-name">
+            LEQIXN
+        </h1>
+
+        <div class="intro-subtitle">
+            STUDIOS
+        </div>
+
+        <div class="loader-window">
+
+            <div class="window-top">
+                <span class="window-dot"></span>
+                <span class="window-dot"></span>
+                <span class="window-dot"></span>
+                <span class="window-title">leqixn_init.exe</span>
+            </div>
+
+            <div class="terminal" id="terminal"></div>
+
+            <div class="loader-bottom">
+
+                <div class="loader-info">
+                    <span class="loader-status" id="loaderStatus">
+                        Initializing...
+                    </span>
+
+                    <span class="loader-percent" id="loaderPercent">
+                        0%
+                    </span>
+                </div>
+
+                <div class="progress">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+
+                <div class="loading-details">
+                    <span id="loaderModule">BOOT_CORE</span>
+                    <span id="loaderTime">0.00s</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="enter-wrap" id="enterWrap">
+            <button class="enter-button" id="enterButton">
+                ENTER STUDIO
+                <span class="enter-arrow">→</span>
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<div class="site" id="site">
+
+<nav>
+    <a href="#" class="logo">
+        <img src="leqixn.png" class="logo-mark" alt="Leqixn Studios">
+        LEQIXN STUDIOS
+    </a>
+
+    <div class="nav-center">
+        <a href="#plugins">Plugins</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+    </div>
+
+    <a
+        href="https://discord.gg/5mxhhFV6Sk"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="nav-discord"
+    >
+        DISCORD
+    </a>
+</nav>
+
+<main>
+
+<section class="hero">
+    <div class="hero-inner">
+
+        <div class="announcement">
+            <span class="dot"></span>
+            LEQIXN STUDIOS
+        </div>
+
+        <h1>
+            Minecraft
+            <span>Made Better.</span>
+        </h1>
+
+        <p class="hero-text">
+            Leqixn Studios creates high-quality Minecraft plugins
+            designed to bring new features, better performance,
+            and unique experiences to your server.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#plugins" class="btn btn-primary">
+                EXPLORE PLUGINS
+            </a>
+
+            <a href="#about" class="btn btn-secondary">
+                ABOUT US
+            </a>
+        </div>
+
+        <div class="hero-line"></div>
+
+    </div>
+</section>
+
+<section id="plugins">
+
+    <div class="section-top">
+
+        <div>
+            <div class="eyebrow">LEQIXN STUDIOS</div>
+            <h2 class="section-title">Our Plugins</h2>
+            <p class="section-text">
+                Explore our collection of Minecraft plugins.
+            </p>
+        </div>
+
+        <input
+            id="pluginSearch"
+            class="search"
+            type="text"
+            placeholder="Search plugins..."
+        >
+
+    </div>
+
+    <div class="plugin-grid" id="pluginGrid"></div>
+
+</section>
+
+<section id="features">
+
+    <div class="section-top">
+
+        <div>
+            <div class="eyebrow">OUR APPROACH</div>
+            <h2 class="section-title">Built for Minecraft.</h2>
+            <p class="section-text">
+                Plugins made with performance, quality and usability in mind.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="features">
+
+        <div class="feature">
+            <div class="feature-number">01</div>
+            <h3>Performance</h3>
+            <p>
+                Lightweight plugins designed to provide their
+                features without unnecessary server overhead.
+            </p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-number">02</div>
+            <h3>Quality</h3>
+            <p>
+                Every plugin is developed with a focus on reliability,
+                usability and a polished Minecraft experience.
+            </p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-number">03</div>
+            <h3>Innovation</h3>
+            <p>
+                Unique ideas and systems built to give Minecraft
+                servers something different.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="about">
+
+    <div class="about-box">
+
+        <img
+            src="leqixn.png"
+            class="about-logo"
+            alt="Leqixn Studios"
+        >
+
+        <div class="eyebrow">
+            LEQIXN STUDIOS
+        </div>
+
+        <h2>
+            Made by LeqTeams.
+        </h2>
+
+        <p>
+            We create Minecraft plugins and tools for server owners,
+            communities and players. Our goal is to make powerful
+            software that is easy to use and enjoyable to play with.
+        </p>
+
+        <a href="#plugins" class="btn btn-primary">
+            VIEW PLUGINS
+        </a>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    <span>© 2026 Copyright Leqixn Studios All rights reserved.</span>
+    <span>This Website was freshly made by QixnDev</span>
+</footer>
+
+</div>
+
+<script>
+const plugins = [
+    {
+        name: "LeqShards",
+        version: "1.6",
+        status: "Available",
+        description: "A powerful shard system designed to bring a unique progression and economy experience to your Minecraft server.",
+        tags: ["v1.6", "OBF", "PAPER", "MINECRAFT"],
+        file: "LeqShards-1.6-obf.jar",
+        icon: "leqixn.png"
+    },
+    {
+        name: "LeqBounty",
+        version: "1.1-beta",
+        status: "In Development",
+        description: "A new Leqixn Studios plugin is currently being developed. Stay tuned for more information.",
+        tags: ["BOUNTIES", "FOLIA"],
+        file: "",
+        icon: "leqixn.png"
+    },
+    {
+        name: "LeqCoreV2",
+        version: "1.1-beta",
+        status: "In Development",
+        description: "Another plugin from Leqixn Studios is currently in development and will be available soon.",
+        tags: ["COREPLUGIN", "FOLIA"],
+        file: "",
+        icon: "leqixn.png"
+    }
+];
+
+const pluginGrid = document.getElementById("pluginGrid");
+const search = document.getElementById("pluginSearch");
+
+function displayPlugins(list) {
+    pluginGrid.innerHTML = "";
+
+    if (!list.length) {
+        pluginGrid.innerHTML = `
+            <div style="grid-column:1/-1;text-align:center;padding:60px;color:#85808d;font-family:Arial,sans-serif;">
+                No plugins found.
+            </div>
+        `;
+        return;
+    }
+
+    list.forEach(plugin => {
+        const card = document.createElement("article");
+        card.className = "plugin";
+
+        const tags = plugin.tags
+            .map(tag => `<span class="tag">${tag}</span>`)
+            .join("");
+
+        const button = plugin.file
+            ? `<a href="${plugin.file}" class="download" download="${plugin.file}">DOWNLOAD ${plugin.name.toUpperCase()}</a>`
+            : `<span class="download" style="opacity:.45;cursor:not-allowed;">COMING SOON</span>`;
+
+        card.innerHTML = `
+            <img src="${plugin.icon}" class="plugin-icon" alt="${plugin.name}">
+            <h3>${plugin.name}</h3>
+            <div class="plugin-version">VERSION ${plugin.version}</div>
+            <div class="plugin-status">
+                <span class="status-dot"></span>
+                ${plugin.status}
+            </div>
+            <p class="plugin-description">${plugin.description}</p>
+            <div class="tags">${tags}</div>
+            ${button}
+        `;
+
+        pluginGrid.appendChild(card);
+    });
+}
+
+search.addEventListener("input", () => {
+    const query = search.value.toLowerCase().trim();
+
+    const filtered = plugins.filter(plugin => {
+        const content = `
+            ${plugin.name}
+            ${plugin.version}
+            ${plugin.status}
+            ${plugin.description}
+            ${plugin.tags.join(" ")}
+        `.toLowerCase();
+
+        return content.includes(query);
+    });
+
+    displayPlugins(filtered);
+});
+
+displayPlugins(plugins);
+
+const intro = document.getElementById("intro");
+const introBg = document.getElementById("introBg");
+const particles = document.getElementById("particles");
+const progressBar = document.getElementById("progressBar");
+const progressPercent = document.getElementById("loaderPercent");
+const loaderStatus = document.getElementById("loaderStatus");
+const loaderModule = document.getElementById("loaderModule");
+const loaderTime = document.getElementById("loaderTime");
+const terminal = document.getElementById("terminal");
+const enterWrap = document.getElementById("enterWrap");
+const enterButton = document.getElementById("enterButton");
+
+const messages = [
+    ["BOOT_CORE", "Starting Leqixn runtime..."],
+    ["LOAD_ENGINE", "Loading plugin engine..."],
+    ["INIT_RENDER", "Initializing renderer..."],
+    ["CHECK_ASSETS", "Checking studio assets..."],
+    ["LOAD_TEXTURES", "Loading visual resources..."],
+    ["CONNECT_CORE", "Preparing studio environment..."],
+    ["VERIFY_MODULES", "Verifying modules..."],
+    ["INIT_SYSTEM", "Initializing systems..."],
+    ["FINALIZE", "Finalizing startup..."],
+    ["READY", "Leqixn Studios is ready."]
+];
+
+const statuses = [
+    "Initializing...",
+    "Loading modules...",
+    "Preparing environment...",
+    "Compiling resources...",
+    "Checking assets...",
+    "Verifying systems...",
+    "Almost ready...",
+    "Finalizing...",
+    "Ready."
+];
+
+for (let i = 0; i < 55; i++) {
+    const particle = document.createElement("span");
+    particle.className = "particle";
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.animationDuration = 8 + Math.random() * 14 + "s";
+    particle.style.animationDelay = -Math.random() * 20 + "s";
+    particle.style.opacity = Math.random() * .6;
+    particles.appendChild(particle);
+}
+
+document.addEventListener("mousemove", event => {
+    const x = (event.clientX / window.innerWidth - .5) * 2;
+    const y = (event.clientY / window.innerHeight - .5) * 2;
+
+    introBg.style.transform =
+        `translate(${x * 18}px,${y * 18}px) scale(1.04)`;
+});
+
+let progress = 0;
+let startTime = performance.now();
+let messageIndex = 0;
+
+function addTerminalLine(text, active = false) {
+    const line = document.createElement("div");
+    line.className = "terminal-line" + (active ? " active" : "");
+    line.innerHTML = `<span class="symbol">›</span> ${text}`;
+    terminal.appendChild(line);
+
+    while (terminal.children.length > 5) {
+        terminal.removeChild(terminal.firstChild);
+    }
+}
+
+function updateTerminal() {
+    const message = messages[messageIndex % messages.length];
+
+    addTerminalLine(message[1], true);
+
+    loaderModule.textContent = message[0];
+    loaderStatus.textContent =
+        statuses[Math.min(Math.floor(progress / 12), statuses.length - 1)];
+
+    messageIndex++;
+}
+
+updateTerminal();
+
+function loadingStep() {
+    if (progress >= 100) {
+        progress = 100;
+
+        progressBar.style.width = "100%";
+        progressPercent.textContent = "100%";
+        loaderStatus.textContent = "Ready";
+        loaderModule.textContent = "SYSTEM_READY";
+        addTerminalLine("Studio initialization complete.", true);
+
+        setTimeout(() => {
+            enterWrap.classList.add("show");
+        }, 550);
+
+        return;
+    }
+
+    const remaining = 100 - progress;
+
+    let increment;
+
+    if (progress < 15) {
+        increment = Math.random() * 3.2 + .5;
+    } else if (progress < 45) {
+        increment = Math.random() * 5.5 + .5;
+    } else if (progress < 72) {
+        increment = Math.random() * 3.8 + .3;
+    } else if (progress < 91) {
+        increment = Math.random() * 2.5 + .2;
+    } else {
+        increment = Math.random() * 1.2 + .08;
+    }
+
+    if (Math.random() < .18) {
+        increment *= .15;
+    }
+
+    if (Math.random() < .08) {
+        increment = 0;
+    }
+
+    progress += Math.min(increment, remaining);
+
+    progressBar.style.width = progress + "%";
+    progressPercent.textContent = Math.floor(progress) + "%";
+
+    const elapsed = (performance.now() - startTime) / 1000;
+    loaderTime.textContent = elapsed.toFixed(2) + "s";
+
+    if (Math.random() < .18 || progress >= 99) {
+        updateTerminal();
+    }
+
+    let delay;
+
+    if (progress < 25) {
+        delay = 100 + Math.random() * 220;
+    } else if (progress < 70) {
+        delay = 80 + Math.random() * 300;
+    } else {
+        delay = 120 + Math.random() * 420;
+    }
+
+    if (Math.random() < .13) {
+        delay += 500 + Math.random() * 900;
+    }
+
+    setTimeout(loadingStep, delay);
+}
+
+setTimeout(loadingStep, 500);
+
+enterButton.addEventListener("click", () => {
+    document.body.classList.remove("intro-active");
+    intro.classList.add("hidden");
+
+    setTimeout(() => {
+        intro.style.display = "none";
+    }, 1000);
+});
+</script>
+
+</body>
+</html>
